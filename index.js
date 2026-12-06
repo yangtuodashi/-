@@ -206,6 +206,29 @@ function boundOf(s, _abId) {
 }
 
 let pool = null;   // [{ a, b }]
+
+/** 运行状态，供面板自检 */
+const stats = {
+    lastType: null,
+    lastPoolAt: 0,
+    lastPoolCount: 0,
+    lastInjectText: '',
+    lastMarkers: 0,
+    lastMsgAt: 0,
+};
+
+function refreshStatsUI() {
+    const el = document.getElementById('dnd5e-stats');
+    if (!el) return;
+    const when = (t) => (t ? new Date(t).toLocaleTimeString() : '—');
+    const injected = stats.lastInjectText ? '已注入' : '未注入';
+    el.innerHTML = [
+        `扩展：已加载`,
+        `上次生成类型：${stats.lastType || '—'}`,
+        `骰池：${stats.lastPoolCount || 0} 个（${when(stats.lastPoolAt)}）· ${injected}`,
+        `上次标记：${stats.lastMarkers} 个（${when(stats.lastMsgAt)}）`,
+    ].join('<br>');
+}
 let poolRound = 0;
 
 function rollPool(n) {
@@ -242,8 +265,16 @@ function rulesToText(s) {
     tiers.push('大失败：未达成，且招致额外代价——暴露行踪、受伤、装备损毁、引来援兵、局势恶化。不要只写「没做到」。');
 
     return [
-        '【判定协议】',
-        '1. 需要判定的动作，紧跟标记：[check:技能名|DC|模式|#编号|修正]',
+        '【强制判定协议｜必须遵守】',
+        '你的回复中，凡是结果不确定、且失败会有后果的行动，必须在行动描写之后立刻写出判定标记。',
+        '不写标记等于跳过判定，视为犯规。只有纯对话、纯心理描写、纯观察语气可以不写。',
+        '',
+        '【写法示例】照着这个格式写：',
+        '你推了推门，门闩纹丝不动。',
+        '[check:运动|15|normal|#1]',
+        '你后撤半步，肩膀狠狠撞上去，门轴发出一声刺耳的呻吟，锁舌弹开了。',
+        '',
+        '1. 标记格式：[check:技能名|DC|模式|#编号|修正]',
         '   例：[check:隐匿|15|normal|#1]　[check:游说|13|adv|#2]　[check:攀爬|14|normal|#3|-2]',
         `2. 技能名可用：${SKILLS.map(x => x.name).join('/')}；也可直接写属性名。`,
         '3. 模式：normal（普通）/ adv（优势）/ dis（劣势）。',
@@ -261,11 +292,14 @@ function rulesToText(s) {
         ...tiers.map(t => `   · ${t}`),
         '10. 判定标记后面直接接着写后果，不要解释规则、不要复述点数。',
         gateLine,
+        '',
+        '【再次强调】本轮只要出现需要冒险、对抗、隐蔽、说服、搜查的行动，就必须带 [check:...] 标记。',
     ].join('\n');
 }
 
 function injectPrompts(s) {
     if (!pool) return;
+    stats.lastInjectText = poolToText(pool);
     C().setExtensionPrompt(PROMPT_POOL, poolToText(pool), POS_IN_CHAT, 0, false, ROLE_SYSTEM);
     C().setExtensionPrompt(PROMPT_RULES, rulesToText(s), POS_IN_CHAT, 0, false, ROLE_SYSTEM);
 }
@@ -482,6 +516,11 @@ function onGenerationAfterCommands(type, _options, dryRun) {
     pool = rollPool(s.poolSize);
     poolRound += 1;
     injectPrompts(s);
+
+    stats.lastType = String(type);
+    stats.lastPoolAt = Date.now();
+    stats.lastPoolCount = pool.length;
+    refreshStatsUI();
     log('pool rolled', poolRound, pool.map(p => `${p.a}/${p.b}`).join(' '));
 }
 
@@ -499,6 +538,11 @@ function onMessageReceived(messageId) {
     if (typeof msg.mes !== 'string' || !/\[\s*check\s*:/i.test(msg.mes)) return;
 
     const { text, results } = applyChecks(msg.mes, pool, s);
+
+    stats.lastMsgAt = Date.now();
+    stats.lastMarkers = results.length;
+    refreshStatsUI();
+
     if (!results.length) return;
 
     msg.mes = text;
@@ -550,6 +594,10 @@ function buildSettingsUI() {
                     <input type="checkbox" id="dnd5e-enabled">
                     <span>启用判定</span>
                 </label>
+
+                <div class="dnd5e-section">运行状态</div>
+                <div id="dnd5e-stats" class="dnd5e-stats">等待第一次生成…</div>
+                <button id="dnd5e-check" class="menu_button">显示上次注入给 AI 的内容</button>
 
                 <div class="dnd5e-section">骰池与门槛</div>
                 <div class="dnd5e-grid">
@@ -841,6 +889,16 @@ function buildSettingsUI() {
 
     /* ---- 绑定 ---------------------------------------------------- */
 
+    $('#dnd5e-check').addEventListener('click', () => {
+        const box = $('#dnd5e-inject-preview');
+        if (box) { box.remove(); return; }
+        const pre = document.createElement('pre');
+        pre.id = 'dnd5e-inject-preview';
+        pre.className = 'dnd5e-preview-block';
+        pre.textContent = stats.lastInjectText || '（还没有注入过，先发一条消息试试）';
+        $('#dnd5e-stats').after(pre);
+    });
+
     flag('#dnd5e-enabled', 'enabled');
     num('#dnd5e-pool', 'poolSize');
     num('#dnd5e-max', 'maxChecks');
@@ -881,6 +939,7 @@ function buildSettingsUI() {
     refreshBudget();
     renderAttrs();
     renderSkills();
+    refreshStatsUI();
 }
 
 /* ------------------------------------------------------------------ *

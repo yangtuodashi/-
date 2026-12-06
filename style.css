@@ -194,3 +194,36 @@
     margin: 6px 0 2px 0;
     font-size: 0.85em;
 }
+
+/* ---- 运行状态 ---- */
+.dnd5e-settings .dnd5e-stats {
+    font-size: 0.84em;
+    line-height: 1.7;
+    color: var(--SmartThemeBodyColor, inherit);
+    opacity: 0.85;
+    background: rgba(127, 127, 127, 0.08);
+    border-radius: 5px;
+    padding: 6px 8px;
+    margin: 4px 0 6px 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.dnd5e-settings .dnd5e-preview-block {
+    font-size: 0.78em;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    word-break: break-word;
+    background: rgba(0, 0, 0, 0.22);
+    border: 1px solid rgba(127, 127, 127, 0.3);
+    border-radius: 5px;
+    padding: 8px;
+    margin: 6px 0;
+    max-height: 260px;
+    overflow: auto;
+}
+
+.dnd5e-settings #dnd5e-check {
+    width: 100%;
+    font-size: 0.85em;
+    margin-bottom: 4px;
+}
