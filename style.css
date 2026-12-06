@@ -1,0 +1,196 @@
+.dnd5e-details {
+    margin-top: 6px;
+    border-left: 3px solid var(--SmartThemeQuoteColor, #7a8fa6);
+    background: rgba(127, 127, 127, 0.08);
+    border-radius: 4px;
+    padding: 2px 8px 4px 8px;
+    font-size: 0.88em;
+    line-height: 1.5;
+}
+
+.dnd5e-details > summary {
+    cursor: pointer;
+    user-select: none;
+    opacity: 0.85;
+    padding: 2px 0;
+    outline: none;
+}
+
+.dnd5e-row {
+    padding: 2px 0 2px 6px;
+    border-top: 1px dashed rgba(127, 127, 127, 0.25);
+    font-variant-numeric: tabular-nums;
+    opacity: 0.92;
+}
+
+.dnd5e-row.dnd5e-ok {
+    color: var(--dnd5e-ok, #6fbf73);
+}
+
+.dnd5e-row.dnd5e-fail {
+    color: var(--dnd5e-fail, #d07373);
+}
+
+.dnd5e-note {
+    padding: 3px 0 0 6px;
+    font-size: 0.85em;
+    opacity: 0.6;
+}
+
+/* 设置面板 */
+.dnd5e-settings .dnd5e-section {
+    margin: 10px 0 4px 0;
+    font-weight: 600;
+    font-size: 0.92em;
+    opacity: 0.8;
+    border-bottom: 1px solid rgba(127, 127, 127, 0.25);
+    padding-bottom: 2px;
+}
+
+.dnd5e-settings .dnd5e-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+    gap: 6px 8px;
+    margin: 6px 0;
+}
+
+.dnd5e-settings .dnd5e-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 0.85em;
+    opacity: 0.9;
+}
+
+.dnd5e-settings .dnd5e-grid input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.dnd5e-settings .dnd5e-skill-group {
+    font-size: 0.85em;
+    opacity: 0.7;
+    margin-top: 6px;
+}
+
+.dnd5e-settings .dnd5e-skill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    margin-bottom: 2px;
+}
+
+.dnd5e-settings .dnd5e-skill-row .checkbox_label {
+    font-size: 0.87em;
+}
+
+.dnd5e-settings .checkbox_label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 3px 0;
+}
+
+.dnd5e-settings select.text_pole {
+    width: 100%;
+}
+
+/* ---- 属性加点 ---- */
+.dnd5e-settings .dnd5e-budgetbar {
+    margin: 6px 0 4px 0;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.86em;
+    background: rgba(127, 127, 127, 0.12);
+    font-variant-numeric: tabular-nums;
+}
+
+.dnd5e-settings .dnd5e-budgetbar.dnd5e-over {
+    background: rgba(208, 80, 80, 0.18);
+    color: var(--dnd5e-fail, #d07373);
+    font-weight: 600;
+}
+
+.dnd5e-settings .dnd5e-attrs {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 6px 0;
+}
+
+.dnd5e-settings .dnd5e-attr-row {
+    display: grid;
+    grid-template-columns: 3.6em 1fr auto;
+    align-items: center;
+    gap: 8px;
+}
+
+.dnd5e-settings .dnd5e-attr-name {
+    font-size: 0.9em;
+    opacity: 0.9;
+}
+
+.dnd5e-settings .dnd5e-stepper {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dnd5e-settings .dnd5e-step {
+    width: 28px;
+    height: 26px;
+    line-height: 1;
+    padding: 0;
+    border-radius: 4px;
+    border: 1px solid rgba(127, 127, 127, 0.4);
+    background: rgba(127, 127, 127, 0.12);
+    color: inherit;
+    font-size: 1em;
+    cursor: pointer;
+}
+
+.dnd5e-settings .dnd5e-step:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.dnd5e-settings .dnd5e-attr-val {
+    min-width: 2em;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+}
+
+.dnd5e-settings .dnd5e-attr-input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.dnd5e-settings .dnd5e-attr-tail {
+    font-size: 0.82em;
+    opacity: 0.7;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.dnd5e-settings .dnd5e-count {
+    font-size: 0.82em;
+    font-weight: 400;
+    opacity: 0.7;
+}
+
+.dnd5e-settings .dnd5e-count.dnd5e-over {
+    color: var(--dnd5e-fail, #d07373);
+    opacity: 1;
+    font-weight: 600;
+}
+
+.dnd5e-settings .dnd5e-hidden {
+    display: none !important;
+}
+
+.dnd5e-settings #dnd5e-stdarray {
+    width: 100%;
+    margin: 6px 0 2px 0;
+    font-size: 0.85em;
+}
