@@ -227,3 +227,23 @@
     font-size: 0.85em;
     margin-bottom: 4px;
 }
+
+.dnd5e-warn {
+    padding: 3px 0 0 6px;
+    font-size: 0.86em;
+    color: var(--dnd5e-fail, #d07373);
+    opacity: 0.95;
+}
+
+.dnd5e-row.dnd5e-opponent {
+    opacity: 0.75;
+    padding-left: 16px;
+    border-top: none;
+    font-style: italic;
+}
+
+.dnd5e-settings #dnd5e-warlog-reset {
+    width: 100%;
+    font-size: 0.82em;
+    margin-bottom: 4px;
+}
